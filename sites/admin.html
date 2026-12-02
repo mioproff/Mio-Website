@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf7">
+  <title>Verwaltung · Mio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Zur Startseite">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mio – das bin ich</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="/">Zur Website</a>
+      </nav>
+    </header>
+
+    <section class="login-card card" id="login-screen" aria-labelledby="login-title">
+      <p class="eyebrow">Geschützter Bereich</p>
+      <h1 id="login-title">Willkommen zurück.</h1>
+      <p>Gib dein Admin-Passwort ein, um Blog und Lebenslauf zu verwalten.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-password">Admin-Passwort</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required autofocus>
+        </div>
+        <button class="primary" id="login-button" type="submit">Anmelden</button>
+        <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div id="admin-workspace" hidden>
+      <div class="admin-heading-row">
+        <section class="admin-intro">
+          <p class="eyebrow">Dein persönlicher Bereich</p>
+          <h1>Verwaltung</h1>
+          <p>Blog-Beiträge schreiben oder deinen Lebenslauf gestalten.</p>
+        </section>
+        <button class="secondary logout-button" id="logout-button" type="button">Abmelden</button>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Verwaltungsbereiche">
+        <button class="admin-tab" id="tab-blog" type="button" role="tab" aria-selected="true" aria-controls="blog-panel">Blog</button>
+        <button class="admin-tab" id="tab-resume" type="button" role="tab" aria-selected="false" aria-controls="resume-panel" tabindex="-1">Lebenslauf-Generator</button>
+      </div>
+
+      <section id="blog-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-blog">
+        <aside class="notice">
+          Beiträge und Bilder werden öffentlich auf der Startseite angezeigt.
+          Bilder: JPEG, PNG, GIF oder WebP bis 4 MB.
+        </aside>
+        <div class="admin-layout">
+          <section class="card" aria-labelledby="post-form-title">
+            <div class="card-head">
+              <h2 id="post-form-title">Neuer Beitrag</h2>
+              <p>Alle Felder außer dem Bild sind erforderlich.</p>
+            </div>
+            <form id="post-form" class="form-body">
+              <div class="field">
+                <label for="title">Titel</label>
+                <input id="title" name="title" maxlength="140" required placeholder="Worum geht es?">
+              </div>
+              <div class="field">
+                <label for="content">Text</label>
+                <textarea id="content" name="content" maxlength="50000" required placeholder="Schreib deine Gedanken auf …"></textarea>
+              </div>
+              <div class="field">
+                <label for="date">Datum</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="image">Beitragsbild (optional)</label>
+                <div class="upload">
+                  <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+                  <img class="preview" id="preview" alt="Vorschau des ausgewählten Bildes">
+                </div>
+              </div>
+              <div class="actions">
+                <button class="primary" id="submit-button" type="submit">Veröffentlichen</button>
+                <button class="secondary" type="reset">Leeren</button>
+              </div>
+              <p class="status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="posts-title">
+            <div class="card-head">
+              <h2 id="posts-title">Veröffentlichte Beiträge</h2>
+              <p>Diese Beiträge erscheinen auf der Startseite.</p>
+            </div>
+            <div class="posts" id="posts-list">
+              <p class="loading">Beiträge werden geladen …</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="resume-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-resume" hidden>
+        <aside class="notice">
+          Der Lebenslauf ist öffentlich sichtbar. Trage nur Kontaktdaten ein,
+          die du veröffentlichen möchtest. Die Vorschau lässt sich als PDF drucken.
+        </aside>
+        <div class="resume-editor-layout">
+          <section class="card" aria-labelledby="resume-form-title">
+            <div class="card-head">
+              <h2 id="resume-form-title">Lebenslauf bearbeiten</h2>
+              <p>Deine Änderungen werden dauerhaft gespeichert.</p>
+            </div>
+            <form id="resume-form" class="form-body">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="resume-name">Name *</label>
+                  <input id="resume-name" name="name" maxlength="120" required>
+                </div>
+                <div class="field">
+                  <label for="resume-headline">Berufsbezeichnung / Überschrift</label>
+                  <input id="resume-headline" name="headline" maxlength="160" placeholder="z. B. Ausbildung, Beruf, Fachgebiet">
+                </div>
+                <div class="field">
+                  <label for="resume-location">Ort</label>
+                  <input id="resume-location" name="location" maxlength="120">
+                </div>
+                <div class="field">
+                  <label for="resume-email">E-Mail</label>
+                  <input id="resume-email" name="email" type="email" maxlength="254">
+                </div>
+                <div class="field">
+                  <label for="resume-phone">Telefon</label>
+                  <input id="resume-phone" name="phone" type="tel" maxlength="50">
+                </div>
+                <div class="field">
+                  <label for="resume-website">Website</label>
+                  <input id="resume-website" name="website" type="url" maxlength="2048" placeholder="https://">
+                </div>
+              </div>
+              <div class="field">
+                <label for="resume-summary">Über mich / Profil</label>
+                <textarea id="resume-summary" name="summary" maxlength="5000" placeholder="Eine kurze Zusammenfassung deiner Stärken und Ziele."></textarea>
+              </div>
+
+              <fieldset class="resume-fieldset">
+                <legend>Berufserfahrung</legend>
+                <div class="resume-entries" id="experience-entries"></div>
+                <button class="secondary add-entry" id="add-experience" type="button">+ Erfahrung hinzufügen</button>
+              </fieldset>
+
+              <fieldset class="resume-fieldset">
+                <legend>Ausbildung</legend>
+                <div class="resume-entries" id="education-entries"></div>
+                <button class="secondary add-entry" id="add-education" type="button">+ Ausbildung hinzufügen</button>
+              </fieldset>
+
+              <div class="field">
+                <label for="resume-skills">Fähigkeiten</label>
+                <textarea id="resume-skills" name="skills" maxlength="3000" placeholder="Zum Beispiel: Teamarbeit, Gestaltung, Projektplanung"></textarea>
+                <span class="hint">Trenne einzelne Fähigkeiten mit Kommas oder Zeilenumbrüchen.</span>
+              </div>
+              <div class="field">
+                <label for="resume-languages">Sprachen</label>
+                <textarea id="resume-languages" name="languages" maxlength="3000" placeholder="Zum Beispiel: Deutsch – Muttersprache"></textarea>
+              </div>
+              <div class="actions">
+                <button class="primary" id="save-resume" type="submit">Lebenslauf speichern</button>
+                <a class="secondary button-link-secondary" href="/lebenslauf.html" target="_blank" rel="noreferrer">Öffentliche Seite ansehen</a>
+              </div>
+              <p class="status" id="resume-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="card resume-preview-card" aria-labelledby="preview-title">
+            <div class="card-head">
+              <h2 id="preview-title">Live-Vorschau</h2>
+              <p>So wird dein Lebenslauf öffentlich angezeigt.</p>
+            </div>
+            <div class="resume-preview" id="resume-preview"></div>
+            <a class="secondary button-link-secondary preview-print" href="/lebenslauf.html" target="_blank" rel="noreferrer">Druckansicht öffnen</a>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
